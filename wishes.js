@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  const WHATSAPP_NUMBER = "917736931582";
+  const WHATSAPP_NUMBER = "918129470061";
 
   function buildWhatsappUrl(entry) {
     const lines = [
@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="wish-card-top">
             <span class="event-status-badge ${badgeCls}">${safeEvent}</span>
             <div class="wish-card-actions no-print">
-              <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wish-wa-btn" title="Send this wish on WhatsApp (+91 7736931582)" aria-label="Send blessing from ${safeName} on WhatsApp">
+              <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wish-wa-btn" title="Send this wish on WhatsApp (+91 8129470061)" aria-label="Send blessing from ${safeName} on WhatsApp">
                 <i class="fa-brands fa-whatsapp"></i>
               </a>
               <button type="button" class="wish-delete-btn" data-id="${escapeHtml(entry.id)}" title="Delete entry" aria-label="Delete blessing from ${safeName}">
@@ -286,7 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <td class="col-date">${escapeHtml(dateStr)}</td>
           <td class="no-print col-action">
             <div class="wish-row-actions">
-              <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wish-wa-btn" title="Send on WhatsApp (+91 7736931582)" aria-label="Send blessing from ${safeName} on WhatsApp">
+              <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wish-wa-btn" title="Send on WhatsApp (+91 8129470061)" aria-label="Send blessing from ${safeName} on WhatsApp">
                 <i class="fa-brands fa-whatsapp"></i>
               </a>
               <button type="button" class="wish-delete-btn" data-id="${escapeHtml(entry.id)}" title="Delete entry" aria-label="Delete blessing from ${safeName}">

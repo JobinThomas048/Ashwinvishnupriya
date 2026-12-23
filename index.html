@@ -15,17 +15,20 @@
 
 <body>
 
-  <!-- Floating Wedding Melody Control (Auto-plays Raga Mohanam Instrumental) -->
+  <!-- Hidden Official YouTube Music Player (ddhP9b0vy4E) -->
+  <div id="ytMusicHost" class="yt-hidden-player" aria-hidden="true"></div>
+
+  <!-- Floating Wedding Melody Control (Auto-plays YouTube Song) -->
   <div class="music-widget" aria-label="Wedding background music controls">
     <button type="button" class="music-hint-pill" id="musicHint">
-      <i class="fa-solid fa-music"></i> Tap anywhere for wedding melody
+      <i class="fa-solid fa-music"></i> Tap anywhere to play wedding song
     </button>
-    <button type="button" class="audio-control" id="musicToggle" aria-label="Play or pause wedding melody" aria-pressed="false" title="Play / Pause Wedding Melody">
+    <button type="button" class="audio-control" id="musicToggle" aria-label="Play or pause wedding song" aria-pressed="false" title="Play / Pause Wedding Song">
       <i class="fa-solid fa-music music-icon-static"></i>
       <span class="eq-bars" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
       </span>
-      <span class="audio-tooltip" id="musicStatusLabel">Play Wedding Melody</span>
+      <span class="audio-tooltip" id="musicStatusLabel">Play Wedding Song</span>
     </button>
   </div>
 
@@ -125,6 +128,50 @@
       <p class="auspicious-quote">
         “Your blessings are our greatest gift.”
       </p>
+    </div>
+  </section>
+
+  <!-- Couple Portrait Showcase -->
+  <section class="section couple-portrait-section" id="couple">
+    <div class="container reveal">
+      <div class="portrait-showcase-grid">
+        <div class="portrait-frame-outer">
+          <div class="portrait-arch-frame">
+            <img src="assets/couple-portrait.jpg" alt="Portrait of Ashwin Raj and Vishnupriya" class="couple-portrait-img">
+          </div>
+          <div class="portrait-caption-tag">
+            <i class="fa-solid fa-heart"></i> Ashwin &amp; Vishnupriya
+          </div>
+        </div>
+
+        <div class="portrait-story-col">
+          <div class="section-badge portrait-badge">Two Hearts, One Journey</div>
+          <h2 class="portrait-heading">Ashwin Raj &amp; Vishnupriya</h2>
+          <img src="assets/royal-divider.jpg" alt="" class="portrait-divider blend-multiply" aria-hidden="true">
+          <p class="portrait-message">
+            With the warmth of our families and the grace of our elders, we joyfully invite you to celebrate the beginning of our forever. Your smiles, love, and blessings mean the world to us as we step into this new chapter together.
+          </p>
+          <div class="portrait-dates-row">
+            <div class="portrait-date-chip">
+              <i class="fa-solid fa-ring"></i>
+              <div>
+                <strong>20 Jan 2027</strong>
+                <span>Wedding • Kannur</span>
+              </div>
+            </div>
+            <div class="portrait-date-chip">
+              <i class="fa-solid fa-champagne-glasses"></i>
+              <div>
+                <strong>21 Jan 2027</strong>
+                <span>Reception • Payyanur</span>
+              </div>
+            </div>
+          </div>
+          <a href="#rsvp" class="btn btn-primary">
+            <i class="fa-regular fa-heart"></i> Share Your Blessings
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -302,7 +349,7 @@
 
             <div class="card-compliments">
               <span class="comp-title">With Best Compliments from:</span>
-              <p class="comp-names">Nithin, Alaka, Naman<br>Relatives &amp; Friends</p>
+              <p class="comp-names">Nithin, Alaka, Naman, Neehara<br>Relatives &amp; Friends</p>
             </div>
 
             <div class="card-closing-heart">
@@ -373,7 +420,7 @@
 
       <div class="compliments-banner">
         <span class="kicker">With Best Compliments From</span>
-        <h5>Nithin, Alaka, Naman</h5>
+        <h5>Nithin, Alaka, Naman, Neehara</h5>
         <p>Relatives &amp; Friends</p>
       </div>
     </div>
@@ -555,7 +602,7 @@
             <i class="fa-brands fa-whatsapp"></i> Save &amp; Send Wishes on WhatsApp
           </button>
           <p class="whatsapp-note">
-            <i class="fa-brands fa-whatsapp"></i> Your RSVP &amp; blessings are saved to the Wishes Book and sent to <strong>+91 7736931582</strong> on WhatsApp.
+            <i class="fa-brands fa-whatsapp"></i> Your RSVP &amp; blessings are saved to the Wishes Book and sent to <strong>+91 8129470061</strong> on WhatsApp.
           </p>
 
           <div class="rsvp-view-wishes-row">
@@ -570,10 +617,10 @@
         <div id="rsvpSuccessMsg" class="rsvp-success-banner" style="display: none;">
           <i class="fa-solid fa-circle-check"></i>
           <h4>Thank you so much!</h4>
-          <p>Your blessings have been saved. WhatsApp should open with your message ready to send to +91 7736931582.</p>
+          <p>Your blessings have been saved. WhatsApp should open with your message ready to send to +91 8129470061.</p>
           <div class="success-actions">
-            <a href="https://wa.me/917736931582" target="_blank" rel="noopener noreferrer" id="whatsappResendLink" class="btn btn-whatsapp btn-sm">
-              <i class="fa-brands fa-whatsapp"></i> Open WhatsApp (+91 7736931582)
+            <a href="https://wa.me/918129470061" target="_blank" rel="noopener noreferrer" id="whatsappResendLink" class="btn btn-whatsapp btn-sm">
+              <i class="fa-brands fa-whatsapp"></i> Open WhatsApp (+91 8129470061)
             </a>
             <a href="wishes.html" class="btn btn-primary btn-sm">
               <i class="fa-solid fa-book-open"></i> View All Wishes

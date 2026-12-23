@@ -170,18 +170,276 @@ function initScrollReveal() {
 }
 
 // ----------------------------------------------------------
-// 4. Composed Royal Wedding Melody (Web Audio API)
-//    Raga Mohanam (D Major Pentatonic: D E F# A B)
-//    Layers:
-//      • Studio stereo convolution reverb (warm temple hall)
-//      • Gentle tanpura / shruti drone (D3 & A3)
-//      • Warm evolving string pad (Dmaj9 → Bm7 → Gmaj7 → A6sus4)
-//      • Soulful bamboo flute (bansuri) melody with meend & vibrato
-//      • Delicate harp / veena arpeggio shimmer (stereo panned)
-//      • Soft golden bell / temple chime accents
-//    Zero external audio URLs — always works offline & online!
+// 4. Wedding Background Music — Official YouTube IFrame API
+//    Track: https://youtu.be/ddhP9b0vy4E
+//    Attempts automatic unmuted playback on page load.
+//    If browser autoplay policy blocks sound until first tap,
+//    pre-buffers muted and unmutes immediately on first interaction.
+//    Gracefully falls back to built-in Raga Mohanam instrumental
+//    if offline or if embedding is blocked.
 // ----------------------------------------------------------
 function initWeddingMelody() {
+  const YOUTUBE_VIDEO_ID = "ddhP9b0vy4E";
+  const musicToggle = document.getElementById("musicToggle");
+  const musicHint = document.getElementById("musicHint");
+  const musicStatusLabel = document.getElementById("musicStatusLabel");
+  const ytHost = document.getElementById("ytMusicHost");
+
+  if (!musicToggle) return;
+
+  if (!ytHost) {
+    initFallbackSynthMelody();
+    return;
+  }
+
+  let player = null;
+  let playerReady = false;
+  let userPaused = false;
+  let isUnmutedPlaying = false;
+  let unlockAttached = false;
+  let fallbackActivated = false;
+  let apiTimeout = null;
+
+  function updateUI(state) {
+    // state: "playing" | "awaiting" | "paused"
+    musicToggle.classList.toggle("playing", state === "playing");
+    musicToggle.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
+
+    if (musicStatusLabel) {
+      if (state === "playing") musicStatusLabel.innerText = "Wedding Song Playing";
+      else if (state === "awaiting") musicStatusLabel.innerText = "Tap to Play Wedding Song";
+      else musicStatusLabel.innerText = "Play Wedding Song";
+    }
+
+    if (musicHint) {
+      musicHint.classList.toggle("visible", state === "awaiting");
+    }
+  }
+
+  function detachUnlockListeners() {
+    if (!unlockAttached) return;
+    unlockAttached = false;
+    ["pointerdown", "click", "touchstart", "keydown"].forEach((evt) => {
+      window.removeEventListener(evt, onFirstUserGesture);
+    });
+  }
+
+  function attachUnlockListeners() {
+    if (unlockAttached || fallbackActivated) return;
+    unlockAttached = true;
+    ["pointerdown", "click", "touchstart", "keydown"].forEach((evt) => {
+      window.addEventListener(evt, onFirstUserGesture, { passive: true });
+    });
+  }
+
+  function playUnmuted() {
+    if (!player || !playerReady || fallbackActivated) return;
+    try {
+      player.unMute();
+      player.setVolume(85);
+      player.playVideo();
+    } catch (e) {}
+  }
+
+  function onFirstUserGesture() {
+    if (fallbackActivated || userPaused) {
+      detachUnlockListeners();
+      return;
+    }
+    if (!playerReady) return;
+    playUnmuted();
+    isUnmutedPlaying = true;
+    updateUI("playing");
+    detachUnlockListeners();
+  }
+
+  function activateFallback(reason) {
+    if (fallbackActivated) return;
+    fallbackActivated = true;
+    if (apiTimeout) {
+      clearTimeout(apiTimeout);
+      apiTimeout = null;
+    }
+    detachUnlockListeners();
+    console.warn("YouTube wedding track unavailable (" + reason + "); switching to built-in instrumental.");
+    try {
+      if (player && typeof player.destroy === "function") {
+        player.destroy();
+      }
+    } catch (e) {}
+    initFallbackSynthMelody();
+  }
+
+  // Controls (ignored once fallback owns listeners)
+  musicToggle.addEventListener("click", (e) => {
+    if (fallbackActivated) return;
+    e.stopPropagation();
+    if (!playerReady) {
+      userPaused = false;
+      updateUI("awaiting");
+      return;
+    }
+    if (isUnmutedPlaying) {
+      userPaused = true;
+      isUnmutedPlaying = false;
+      try { player.pauseVideo(); } catch (err) {}
+      updateUI("paused");
+    } else {
+      userPaused = false;
+      playUnmuted();
+      isUnmutedPlaying = true;
+      updateUI("playing");
+      detachUnlockListeners();
+    }
+  });
+
+  if (musicHint) {
+    musicHint.addEventListener("click", (e) => {
+      if (fallbackActivated) return;
+      e.stopPropagation();
+      userPaused = false;
+      playUnmuted();
+      if (playerReady) {
+        isUnmutedPlaying = true;
+        updateUI("playing");
+        detachUnlockListeners();
+      }
+    });
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (fallbackActivated || !playerReady || userPaused) return;
+    try {
+      if (document.hidden && isUnmutedPlaying) {
+        player.pauseVideo();
+      } else if (!document.hidden && isUnmutedPlaying) {
+        player.unMute();
+        player.playVideo();
+      }
+    } catch (e) {}
+  });
+
+  function createYouTubePlayer() {
+    if (fallbackActivated || !window.YT || !window.YT.Player) return;
+    if (apiTimeout) {
+      clearTimeout(apiTimeout);
+      apiTimeout = null;
+    }
+
+    const playerVars = {
+      autoplay: 1,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      loop: 1,
+      playlist: YOUTUBE_VIDEO_ID,
+      playsinline: 1,
+      rel: 0,
+      modestbranding: 1,
+      enablejsapi: 1
+    };
+
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      playerVars.origin = window.location.origin;
+    }
+
+    player = new window.YT.Player("ytMusicHost", {
+      width: "200",
+      height: "200",
+      videoId: YOUTUBE_VIDEO_ID,
+      playerVars,
+      events: {
+        onReady: () => {
+          playerReady = true;
+          // Attempt immediate unmuted autoplay on page load
+          playUnmuted();
+
+          // Verify whether the browser allowed unmuted autoplay
+          setTimeout(() => {
+            if (fallbackActivated || userPaused || isUnmutedPlaying || !player) return;
+            try {
+              const state = player.getPlayerState();
+              const muted = player.isMuted();
+              if (state === window.YT.PlayerState.PLAYING && !muted) {
+                isUnmutedPlaying = true;
+                updateUI("playing");
+                detachUnlockListeners();
+              } else if (state !== window.YT.PlayerState.BUFFERING) {
+                // Pre-buffer muted so the song starts instantly on first tap
+                player.mute();
+                player.playVideo();
+                isUnmutedPlaying = false;
+                updateUI("awaiting");
+                attachUnlockListeners();
+              } else {
+                updateUI("awaiting");
+                attachUnlockListeners();
+              }
+            } catch (e) {
+              updateUI("awaiting");
+              attachUnlockListeners();
+            }
+          }, 900);
+        },
+        onStateChange: (event) => {
+          if (fallbackActivated || !window.YT) return;
+          if (event.data === window.YT.PlayerState.ENDED) {
+            try {
+              player.seekTo(0);
+              player.playVideo();
+            } catch (e) {}
+          } else if (event.data === window.YT.PlayerState.PLAYING) {
+            try {
+              if (!player.isMuted() && !userPaused) {
+                isUnmutedPlaying = true;
+                updateUI("playing");
+                detachUnlockListeners();
+              }
+            } catch (e) {}
+          } else if (event.data === window.YT.PlayerState.PAUSED && userPaused) {
+            isUnmutedPlaying = false;
+            updateUI("paused");
+          }
+        },
+        onError: (event) => {
+          activateFallback("YouTube error code " + event.data);
+        }
+      }
+    });
+  }
+
+  updateUI("awaiting");
+  attachUnlockListeners();
+
+  // If API takes too long (offline or blocked), fall back gracefully
+  apiTimeout = setTimeout(() => {
+    if (!playerReady) {
+      activateFallback("YouTube API timeout");
+    }
+  }, 8500);
+
+  if (window.YT && window.YT.Player) {
+    createYouTubePlayer();
+  } else {
+    const prevCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof prevCallback === "function") prevCallback();
+      createYouTubePlayer();
+    };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    tag.onerror = () => activateFallback("YouTube API script blocked");
+    document.head.appendChild(tag);
+  }
+}
+
+// ----------------------------------------------------------
+// 4b. Fallback Composed Royal Wedding Melody (Web Audio API)
+//     Raga Mohanam (D Major Pentatonic: D E F# A B)
+//     Only used automatically if YouTube embedding is unavailable.
+// ----------------------------------------------------------
+function initFallbackSynthMelody() {
   const musicToggle = document.getElementById("musicToggle");
   const musicHint = document.getElementById("musicHint");
   const musicStatusLabel = document.getElementById("musicStatusLabel");
@@ -423,14 +681,14 @@ function initWeddingMelody() {
     try {
       droneNodes.droneGain.gain.cancelScheduledValues(now);
       droneNodes.droneGain.gain.setTargetAtTime(0.0001, now, 0.25);
-    } catch (e) {}
+    } catch (e) { }
     const refs = droneNodes;
     droneNodes = null;
     setTimeout(() => {
       try {
         refs.oscs.forEach((o) => o.stop());
         refs.lfo.stop();
-      } catch (e) {}
+      } catch (e) { }
     }, 900);
   }
 
@@ -892,7 +1150,7 @@ function initRsvpForm() {
 
   if (!form) return;
 
-  const WHATSAPP_NUMBER = "917736931582";
+  const WHATSAPP_NUMBER = "918129470061";
   const whatsappResendLink = document.getElementById("whatsappResendLink");
 
   function buildWhatsappUrl({ name, count, event, blessing }) {
@@ -938,7 +1196,7 @@ function initRsvpForm() {
 
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-    } catch (err) {}
+    } catch (err) { }
 
     renderWishes();
 
@@ -957,7 +1215,7 @@ function initRsvpForm() {
         h4.innerText = `Thank you, ${guestName}!`;
       }
       if (p) {
-        p.innerText = `Your RSVP & blessing has been saved (${guestEvent} • ${guestCount}). Opening WhatsApp to send directly to +91 7736931582 — tap the green button below if it didn't open automatically.`;
+        p.innerText = `Your RSVP & blessing has been saved (${guestEvent} • ${guestCount}). Opening WhatsApp to send directly to +91 8129470061 — tap the green button below if it didn't open automatically.`;
       }
     }
 
@@ -998,7 +1256,7 @@ function initShareAction() {
         title: "Wedding & Reception | Ashwin Raj & Vishnupriya",
         text: textToShare,
         url: window.location.href
-      }).catch(() => {});
+      }).catch(() => { });
     } else if (navigator.clipboard) {
       navigator.clipboard.writeText(textToShare).then(() => {
         const originalText = shareBtn.innerHTML;
