@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding & Reception | Ashwin Raj & Vishnupriya</title>
+  <meta name="description" content="Wedding and Reception Invitation of Ashwin Raj & Vishnupriya — 20 & 21 January 2027 at Wasava Cliff House, Kannur and Sreevalsam Auditorium, Payyanur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Floating Wedding Melody Control (Auto-plays Raga Mohanam Instrumental) -->
+  <div class="music-widget" aria-label="Wedding background music controls">
+    <button type="button" class="music-hint-pill" id="musicHint">
+      <i class="fa-solid fa-music"></i> Tap anywhere for wedding melody
+    </button>
+    <button type="button" class="audio-control" id="musicToggle" aria-label="Play or pause wedding melody" aria-pressed="false" title="Play / Pause Wedding Melody">
+      <i class="fa-solid fa-music music-icon-static"></i>
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span class="audio-tooltip" id="musicStatusLabel">Play Wedding Melody</span>
+    </button>
+  </div>
+
+  <!-- Soft Jasmine & Gold Petals Canvas -->
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- Hero Section with Bespoke Floral Watercolor Background -->
+  <header class="hero-section">
+    <div class="hero-inner reveal is-visible">
+      <img src="assets/ganesha-crest.jpg" alt="Auspicious Gold Ganesha Emblem" class="ganesha-crest-img blend-multiply">
+      <p class="invocation-text">|| श्री गणेशाय नमः || Auspicious Wedding & Reception ||</p>
+
+      <div class="hero-hosts">
+        <p class="host-names">Mr. Rajagopalan. C &amp; Mrs. Geetha. M</p>
+        <p class="host-address">'Achus', Annur, Nr. Saptaswara, Annur P.O, Payyanur, 670907 • <a href="tel:8129382592" style="color: var(--maroon-rich); font-weight: 600; text-decoration: none;">Mob: 8129382592</a></p>
+      </div>
+
+      <p class="solicitation">
+        Cordially invite your esteemed presence with family on the auspicious occasion of the Wedding and Reception of our son
+      </p>
+
+      <div class="couple-names-wrap">
+        <h1 class="couple-name">Ashwin Raj</h1>
+        <span class="couple-amp">&amp;</span>
+        <h1 class="couple-name">Vishnupriya</h1>
+      </div>
+
+      <img src="assets/royal-divider.jpg" alt="" class="couple-divider-img blend-multiply" aria-hidden="true">
+
+      <!-- Two-Event Quick Summary Strip -->
+      <div class="hero-events-strip">
+        <div class="hero-event-pill">
+          <span class="pill-kicker">Wedding Muhurtham</span>
+          <strong>Wednesday, 20 January 2027</strong>
+          <span>1202 Makaram 6 • 10:30 AM – 11:00 AM</span>
+          <span>
+            <a href="https://maps.app.goo.gl/uirdiD36Dv3mByYH8" target="_blank" rel="noopener noreferrer">
+              Wasava Cliff House, Kannur <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </span>
+        </div>
+
+        <div class="hero-event-pill">
+          <span class="pill-kicker">Wedding Reception</span>
+          <strong>Thursday, 21 January 2027</strong>
+          <span>Evening • 5:30 PM – 9:00 PM</span>
+          <span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Sreevalsam+Auditorium+Payyanur+Kannur+Kerala" target="_blank" rel="noopener noreferrer">
+              Sreevalsam Auditorium, Payyanur <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#invitation" class="btn btn-primary">
+          <i class="fa-solid fa-envelope-open-text"></i> View Invitation Card
+        </a>
+        <a href="https://maps.app.goo.gl/uirdiD36Dv3mByYH8" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <i class="fa-solid fa-map-location-dot"></i> Wedding Venue Map
+        </a>
+        <a href="wishes.html" class="btn btn-outline">
+          <i class="fa-solid fa-book-open"></i> Wishes Book
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Countdown Section -->
+  <section class="section countdown-section">
+    <div class="container reveal">
+      <div class="section-badge">Counting Down to Forever</div>
+      <h2 class="section-title">The Celebrations Begin Soon</h2>
+
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="countdown-card">
+          <span class="count-number" id="days">--</span>
+          <span class="count-label">Days</span>
+        </div>
+        <div class="countdown-card">
+          <span class="count-number" id="hours">--</span>
+          <span class="count-label">Hours</span>
+        </div>
+        <div class="countdown-card">
+          <span class="count-number" id="minutes">--</span>
+          <span class="count-label">Minutes</span>
+        </div>
+        <div class="countdown-card">
+          <span class="count-number" id="seconds">--</span>
+          <span class="count-label">Seconds</span>
+        </div>
+      </div>
+
+      <p class="countdown-target-label" id="countdownTargetLabel">
+        Until the Auspicious Muhurtham • 20 January 2027, 10:30 AM IST
+      </p>
+      <p class="auspicious-quote">
+        “Your blessings are our greatest gift.”
+      </p>
+    </div>
+  </section>
+
+  <!-- Two-Event Highlights Showcase -->
+  <section class="section events-overview-section" id="events">
+    <div class="container reveal">
+      <div class="section-badge">Two Days of Joy</div>
+      <h2 class="section-title">Wedding &amp; Reception</h2>
+      <p class="section-subtitle">Join us in blessing Ashwin Raj &amp; Vishnupriya across two memorable celebrations in Kannur &amp; Payyanur</p>
+
+      <div class="events-dual-grid">
+        <!-- Wedding Card -->
+        <article class="event-highlight-card">
+          <div>
+            <div class="event-icon-circle"><i class="fa-solid fa-ring"></i></div>
+            <span class="event-kind">The Sacred Ceremony</span>
+            <h3 class="event-card-title">Wedding (Muhurtham)</h3>
+
+            <div class="event-date-badge">
+              <span class="date-day-num">20</span>
+              <div class="date-stack">
+                <strong>Wednesday • Jan 2027</strong>
+                <span>1202 Makaram 6</span>
+              </div>
+            </div>
+
+            <p class="event-time-line">
+              <i class="fa-regular fa-clock"></i> Muhurtham: 10:30 AM to 11:00 AM
+            </p>
+
+            <div class="event-venue-block">
+              <h5>Wasava Cliff House</h5>
+              <p>Burnacherry, Beside DSC Office,<br>Baby Beach Road, Kannur</p>
+            </div>
+          </div>
+
+          <div class="event-card-actions">
+            <a href="https://maps.app.goo.gl/uirdiD36Dv3mByYH8" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-location-dot"></i> Open Map
+            </a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding:+Ashwin+Raj+%26+Vishnupriya&dates=20270120T050000Z/20270120T073000Z&details=Muhurtham+10:30+AM+to+11:00+AM+(1202+Makaram+6).+Venue:+Wasava+Cliff+House,+Burnacherry,+Beside+DSC+Office,+Baby+Beach+Road,+Kannur.+Map:+https://maps.app.goo.gl/uirdiD36Dv3mByYH8&location=Wasava+Cliff+House,+Burnacherry,+Baby+Beach+Road,+Kannur&ctz=Asia/Kolkata"
+              target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i class="fa-regular fa-calendar-plus"></i> Add to Calendar
+            </a>
+          </div>
+        </article>
+
+        <!-- Reception Card -->
+        <article class="event-highlight-card reception-card">
+          <div>
+            <div class="event-icon-circle"><i class="fa-solid fa-champagne-glasses"></i></div>
+            <span class="event-kind">Evening Celebration</span>
+            <h3 class="event-card-title">Wedding Reception</h3>
+
+            <div class="event-date-badge">
+              <span class="date-day-num">21</span>
+              <div class="date-stack">
+                <strong>Thursday • Jan 2027</strong>
+                <span>Evening Gathering &amp; Dinner</span>
+              </div>
+            </div>
+
+            <p class="event-time-line">
+              <i class="fa-regular fa-clock"></i> 5:30 PM to 9:00 PM
+            </p>
+
+            <div class="event-venue-block">
+              <h5>Sreevalsam Auditorium</h5>
+              <p>Payyanur,<br>Kannur District, Kerala</p>
+            </div>
+          </div>
+
+          <div class="event-card-actions">
+            <a href="https://www.google.com/maps/search/?api=1&query=Sreevalsam+Auditorium+Payyanur+Kannur+Kerala" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-location-dot"></i> Open Map
+            </a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Reception:+Ashwin+Raj+%26+Vishnupriya&dates=20270121T120000Z/20270121T153000Z&details=Wedding+Reception+from+5:30+PM+to+9:00+PM+at+Sreevalsam+Auditorium,+Payyanur.&location=Sreevalsam+Auditorium,+Payyanur&ctz=Asia/Kolkata"
+              target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i class="fa-regular fa-calendar-plus"></i> Add to Calendar
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Printable Royal Digital Invitation E-Card (Complete Official Details) -->
+  <section class="section invitation-card-section" id="invitation">
+    <div class="container reveal">
+      <div class="section-badge">Official Digital Keepsake</div>
+      <h2 class="section-title">Royal Wedding E-Card</h2>
+      <p class="section-subtitle">Complete invitation card crafted for printing, PDF saving, and sharing with loved ones</p>
+
+      <div class="royal-card-wrapper">
+        <div class="royal-card" id="printableCard">
+          <div class="card-inner-frame">
+            <div class="corner-filigree top-left"></div>
+            <div class="corner-filigree top-right"></div>
+            <div class="corner-filigree bottom-left"></div>
+            <div class="corner-filigree bottom-right"></div>
+
+            <img src="assets/ganesha-crest.jpg" alt="Lord Ganesha" class="card-ganesha-img blend-multiply">
+
+            <div class="card-parents-block">
+              <strong>Mr. Rajagopalan. C &amp; Mrs. Geetha. M</strong>
+              <p>'Achus', Annur, Nr. Saptaswara, Annur P.O, Payyanur, 670907</p>
+              <a href="tel:8129382592" class="mob-link">Mob: 8129382592</a>
+            </div>
+
+            <p class="card-lead-line">
+              Cordially invite your esteemed presence with family on the auspicious occasion of the Wedding and Reception of our son
+            </p>
+
+            <div class="card-couple-section">
+              <h2 class="card-groom-name">Ashwin Raj</h2>
+              <p class="card-grandparents">
+                (Grand S/o Late C.K Panicker, Kadambery &amp; Late C. Madhavi Amma<br>
+                Late M. Narayanan &amp; Smt. K.T Karthiayani)
+              </p>
+
+              <div class="card-amp">&amp;</div>
+
+              <h2 class="card-bride-name">Vishnupriya</h2>
+              <p class="card-bride-family">
+                <strong>D/o Mr. Prabhakaran P.P &amp; Mrs. Manisha A.</strong><br>
+                Varachal, Kuttiatoor P.O, Kuttiatoor, 670602, Kannur Dt.
+              </p>
+            </div>
+
+            <img src="assets/royal-divider.jpg" alt="" class="card-ornament-divider blend-multiply" aria-hidden="true">
+
+            <!-- Band 1: Wedding Ceremony -->
+            <div class="card-event-band">
+              <div class="band-date">
+                <div class="weekday">Wednesday</div>
+                <div class="big-day">20</div>
+                <div class="month-year">JAN 2027</div>
+                <div class="mal-date">(1202 Makaram 6)</div>
+              </div>
+              <div class="band-venue">
+                <span class="band-kicker">Wedding Venue</span>
+                <h4>WASAVA CLIFF HOUSE</h4>
+                <p>Burnacherry, Beside DSC Office,<br>Baby Beach Road, Kannur</p>
+                <a href="https://maps.app.goo.gl/uirdiD36Dv3mByYH8" target="_blank" rel="noopener noreferrer" class="card-map-link">
+                  View on Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+              <div class="band-time">
+                <span class="time-label">Muhurtham</span>
+                <strong>10:30 AM<br>to<br>11:00 AM</strong>
+              </div>
+            </div>
+
+            <!-- Band 2: Wedding Reception -->
+            <div class="card-band-heading">Wedding Reception</div>
+
+            <div class="card-event-band">
+              <div class="band-date">
+                <div class="weekday">Thursday</div>
+                <div class="big-day">21</div>
+                <div class="month-year">JAN 2027</div>
+              </div>
+              <div class="band-venue">
+                <h4>SREEVALSAM AUDITORIUM</h4>
+                <p>Payyanur</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Sreevalsam+Auditorium+Payyanur+Kannur+Kerala" target="_blank" rel="noopener noreferrer" class="card-map-link">
+                  View on Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+              <div class="band-time">
+                <span class="time-label">Timing</span>
+                <strong>5:30 PM<br>to<br>9:00 PM</strong>
+              </div>
+            </div>
+
+            <div class="card-compliments">
+              <span class="comp-title">With Best Compliments from:</span>
+              <p class="comp-names">Nithin, Alaka, Naman<br>Relatives &amp; Friends</p>
+            </div>
+
+            <div class="card-closing-heart">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <p class="card-closing-quote">Your blessings are our greatest gift</p>
+          </div>
+        </div>
+
+        <!-- E-Card Actions -->
+        <div class="card-controls">
+          <button type="button" class="btn btn-gold" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print / Save as PDF
+          </button>
+          <button type="button" class="btn btn-outline" id="copyShareBtn">
+            <i class="fa-solid fa-share-nodes"></i> Share Invitation
+          </button>
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding:+Ashwin+Raj+%26+Vishnupriya&dates=20270120T050000Z/20270120T073000Z&details=Muhurtham+10:30+AM+to+11:00+AM+(1202+Makaram+6).+Venue:+Wasava+Cliff+House,+Burnacherry,+Beside+DSC+Office,+Baby+Beach+Road,+Kannur.&location=Wasava+Cliff+House,+Kannur&ctz=Asia/Kolkata"
+            target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="fa-regular fa-calendar-plus"></i> Save Wedding
+          </a>
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Reception:+Ashwin+Raj+%26+Vishnupriya&dates=20270121T120000Z/20270121T153000Z&details=Wedding+Reception+5:30+PM+to+9:00+PM+at+Sreevalsam+Auditorium,+Payyanur.&location=Sreevalsam+Auditorium,+Payyanur&ctz=Asia/Kolkata"
+            target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="fa-regular fa-calendar-check"></i> Save Reception
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Families & Compliments Section -->
+  <section class="section family-section" id="families">
+    <div class="container reveal">
+      <div class="section-badge">With Love &amp; Blessings</div>
+      <h2 class="section-title">The Two Families</h2>
+      <img src="assets/royal-divider.jpg" alt="" class="section-ornament blend-multiply" aria-hidden="true">
+
+      <div class="family-grid">
+        <div class="family-card">
+          <span class="family-role-tag">Groom's Family</span>
+          <h4>Ashwin Raj</h4>
+          <p class="family-parents">Son of Mr. Rajagopalan. C &amp; Mrs. Geetha. M</p>
+          <p class="family-address">
+            'Achus', Annur, Nr. Saptaswara,<br>
+            Annur P.O, Payyanur, 670907<br>
+            <strong>Mob:</strong> <a href="tel:8129382592" style="color: var(--maroon-rich); text-decoration: none;">8129382592</a>
+          </p>
+          <p class="family-ancestors">
+            Grandson of Late C.K Panicker, Kadambery &amp; Late C. Madhavi Amma<br>
+            Late M. Narayanan &amp; Smt. K.T Karthiayani
+          </p>
+        </div>
+
+        <div class="family-card">
+          <span class="family-role-tag">Bride's Family</span>
+          <h4>Vishnupriya</h4>
+          <p class="family-parents">Daughter of Mr. Prabhakaran P.P &amp; Mrs. Manisha A.</p>
+          <p class="family-address">
+            Varachal, Kuttiatoor P.O,<br>
+            Kuttiatoor, 670602,<br>
+            Kannur District
+          </p>
+          <p class="family-ancestors">
+            United in tradition, love, and the warm blessings of elders, family, and dear friends.
+          </p>
+        </div>
+      </div>
+
+      <div class="compliments-banner">
+        <span class="kicker">With Best Compliments From</span>
+        <h5>Nithin, Alaka, Naman</h5>
+        <p>Relatives &amp; Friends</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-Day Itinerary Timeline -->
+  <section class="section itinerary-section" id="schedule">
+    <div class="container reveal">
+      <div class="section-badge">Schedule of Celebrations</div>
+      <h2 class="section-title">Wedding &amp; Reception Itinerary</h2>
+      <p class="section-subtitle">Two joyous days of rituals, blessings, warmth, and togetherness</p>
+
+      <div class="timeline-day-wrap">
+        <div class="timeline-day-header">
+          <i class="fa-regular fa-calendar"></i> Day 1 — Wednesday, 20 January 2027 (1202 Makaram 6) • Wasava Cliff House, Kannur
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fa-solid fa-sun"></i></div>
+            <div class="timeline-content">
+              <span class="time-tag">Morning Arrival</span>
+              <h4 class="event-title">Warm Welcome of Guests</h4>
+              <p>Traditional hospitality and morning melodies by the serene coastal setting of Wasava Cliff House, Burnacherry.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item highlight-item">
+            <div class="timeline-dot main-dot"><i class="fa-solid fa-ring"></i></div>
+            <div class="timeline-content">
+              <span class="time-tag special-tag">10:30 AM – 11:00 AM • Muhurtham</span>
+              <h4 class="event-title">The Sacred Wedding Ceremony</h4>
+              <p>Auspicious wedding rituals uniting Ashwin Raj &amp; Vishnupriya amidst blessings, floral showers, and timeless vows.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fa-solid fa-utensils"></i></div>
+            <div class="timeline-content">
+              <span class="time-tag">Post-Muhurtham</span>
+              <h4 class="event-title">Photographs, Blessings &amp; Wedding Feast</h4>
+              <p>Share joyful moments with the newlyweds followed by a celebratory feast served with love.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-day-header">
+          <i class="fa-regular fa-calendar-check"></i> Day 2 — Thursday, 21 January 2027 • Sreevalsam Auditorium, Payyanur
+        </div>
+        <div class="timeline">
+          <div class="timeline-item highlight-item">
+            <div class="timeline-dot main-dot"><i class="fa-solid fa-champagne-glasses"></i></div>
+            <div class="timeline-content">
+              <span class="time-tag special-tag">5:30 PM – 9:00 PM</span>
+              <h4 class="event-title">Grand Wedding Reception &amp; Dinner</h4>
+              <p>Join Mr. Rajagopalan. C, Mrs. Geetha. M, and the entire family at Sreevalsam Auditorium, Payyanur for an evening of smiles, music, and warm dining.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual Venues & Directions Section -->
+  <section class="section venue-section" id="venues">
+    <div class="container reveal">
+      <div class="section-badge">Locations &amp; Directions</div>
+      <h2 class="section-title">Celebration Venues</h2>
+      <p class="section-subtitle">Tap either venue below for direct turn-by-turn directions on Google Maps</p>
+
+      <div class="venues-dual-grid">
+        <!-- Venue 1: Wasava Cliff House -->
+        <div class="venue-card">
+          <div>
+            <div class="venue-badge-chip"><i class="fa-solid fa-gem"></i> Wedding Venue • 20 Jan 2027</div>
+            <h3 class="venue-name">Wasava Cliff House</h3>
+            <p class="venue-desc">
+              A scenic coastal cliffside venue beside Baby Beach Road in Kannur, hosting the auspicious Muhurtham of Ashwin Raj &amp; Vishnupriya.
+            </p>
+
+            <div class="venue-meta-list">
+              <div class="venue-meta-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <strong>Address</strong>
+                  <p>Burnacherry, Beside DSC Office, Baby Beach Road, Kannur</p>
+                </div>
+              </div>
+              <div class="venue-meta-item">
+                <i class="fa-regular fa-clock"></i>
+                <div>
+                  <strong>Muhurtham</strong>
+                  <p>Wednesday, 20 January 2027 (1202 Makaram 6) • 10:30 AM – 11:00 AM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://maps.app.goo.gl/uirdiD36Dv3mByYH8" target="_blank" rel="noopener noreferrer" class="btn btn-primary full-width">
+            <i class="fa-solid fa-route"></i> Open Wasava Cliff House Map
+          </a>
+        </div>
+
+        <!-- Venue 2: Sreevalsam Auditorium -->
+        <div class="venue-card">
+          <div>
+            <div class="venue-badge-chip"><i class="fa-solid fa-champagne-glasses"></i> Reception Venue • 21 Jan 2027</div>
+            <h3 class="venue-name">Sreevalsam Auditorium</h3>
+            <p class="venue-desc">
+              Located conveniently in Payyanur, welcoming family, relatives, and friends for the Wedding Reception evening celebration.
+            </p>
+
+            <div class="venue-meta-list">
+              <div class="venue-meta-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <strong>Address</strong>
+                  <p>Payyanur, Kannur District, Kerala</p>
+                </div>
+              </div>
+              <div class="venue-meta-item">
+                <i class="fa-regular fa-clock"></i>
+                <div>
+                  <strong>Reception Timing</strong>
+                  <p>Thursday, 21 January 2027 • 5:30 PM – 9:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=Sreevalsam+Auditorium+Payyanur+Kannur+Kerala" target="_blank" rel="noopener noreferrer" class="btn btn-gold full-width">
+            <i class="fa-solid fa-route"></i> Open Sreevalsam Auditorium Map
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP & Wishes Section -->
+  <section class="section rsvp-section" id="rsvp">
+    <div class="container reveal">
+      <div class="rsvp-card-outer">
+        <div class="section-badge">Celebrate With Us</div>
+        <h2 class="section-title">RSVP &amp; Send Your Blessings</h2>
+        <p class="section-subtitle">“Your blessings are our greatest gift.” Let us know which celebration you will grace with your presence.</p>
+
+        <form id="rsvpForm" class="rsvp-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestName">Your Full Name</label>
+              <input type="text" id="guestName" placeholder="e.g. Suresh Nair & Family" required>
+            </div>
+            <div class="form-group">
+              <label for="guestCount">Number of Guests</label>
+              <select id="guestCount">
+                <option value="1 Guest">1 Person</option>
+                <option value="2 Guests" selected>2 Persons</option>
+                <option value="3 Guests">3 Persons</option>
+                <option value="4+ Family Members">4+ Family Members</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guestEvent">Which Event Will You Attend?</label>
+            <select id="guestEvent">
+              <option value="Both Wedding & Reception" selected>Both Wedding (20 Jan) &amp; Reception (21 Jan)</option>
+              <option value="Wedding — Wasava Cliff House">Wedding Only — 20 Jan 2027 (Wasava Cliff House)</option>
+              <option value="Reception — Sreevalsam Auditorium">Reception Only — 21 Jan 2027 (Sreevalsam Auditorium)</option>
+              <option value="Sending Warm Blessings">Unable to attend — Sending heartfelt blessings</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="guestBlessing">Your Wishes for Ashwin Raj &amp; Vishnupriya</label>
+            <textarea id="guestBlessing" rows="3" placeholder="Write your blessings and good wishes for the couple..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-whatsapp btn-submit">
+            <i class="fa-brands fa-whatsapp"></i> Save &amp; Send Wishes on WhatsApp
+          </button>
+          <p class="whatsapp-note">
+            <i class="fa-brands fa-whatsapp"></i> Your RSVP &amp; blessings are saved to the Wishes Book and sent to <strong>+91 7736931582</strong> on WhatsApp.
+          </p>
+
+          <div class="rsvp-view-wishes-row">
+            <a href="wishes.html" class="view-wishes-link">
+              <i class="fa-solid fa-book-open-reader"></i>
+              View All Saved Wishes &amp; Blessings <span id="savedWishesCountBadge" class="wishes-count-pill" style="display:none;">0</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </form>
+
+        <div id="rsvpSuccessMsg" class="rsvp-success-banner" style="display: none;">
+          <i class="fa-solid fa-circle-check"></i>
+          <h4>Thank you so much!</h4>
+          <p>Your blessings have been saved. WhatsApp should open with your message ready to send to +91 7736931582.</p>
+          <div class="success-actions">
+            <a href="https://wa.me/917736931582" target="_blank" rel="noopener noreferrer" id="whatsappResendLink" class="btn btn-whatsapp btn-sm">
+              <i class="fa-brands fa-whatsapp"></i> Open WhatsApp (+91 7736931582)
+            </a>
+            <a href="wishes.html" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-book-open"></i> View All Wishes
+            </a>
+            <button type="button" id="sendAnotherBtn" class="btn btn-outline btn-sm">
+              <i class="fa-solid fa-plus"></i> Send Another Blessing
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Wishes Wall -->
+      <div class="wishes-wall-wrap">
+        <h3 class="wishes-wall-title">Recent Blessings &amp; Wishes</h3>
+        <div class="wishes-grid" id="wishesList"></div>
+        <div class="wishes-wall-footer">
+          <a href="wishes.html" class="btn btn-gold btn-sm">
+            <i class="fa-solid fa-book-open"></i> Open Full Blessings &amp; RSVP Book
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="monogram">A &amp; V</div>
+      <p class="footer-quote">
+        “Your blessings are our greatest gift.”
+      </p>
+      <div class="footer-links">
+        <a href="https://maps.app.goo.gl/uirdiD36Dv3mByYH8" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-location-dot"></i> Wasava Cliff House (20 Jan 2027)
+        </a>
+        <span>•</span>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sreevalsam+Auditorium+Payyanur+Kannur+Kerala" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-champagne-glasses"></i> Sreevalsam Auditorium (21 Jan 2027)
+        </a>
+        <span>•</span>
+        <a href="wishes.html">
+          <i class="fa-solid fa-book-open"></i> View Wishes Book
+        </a>
+        <span>•</span>
+        <a href="tel:8129382592">
+          <i class="fa-solid fa-phone"></i> 8129382592
+        </a>
+      </div>
+      <p class="copyright">
+        With love from Mr. Rajagopalan. C &amp; Mrs. Geetha. M • Wedding &amp; Reception Portfolio of Ashwin Raj &amp; Vishnupriya
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
